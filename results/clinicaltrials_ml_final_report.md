@@ -351,3 +351,13 @@ All code is in `clinicaltrials-ml/src/` and should be run in numeric order. Seed
 | Evaluate and visualize | `15_compare_models.py` (cross-validation → `model_comparison.csv`; held-out test → `model_test_results.csv`), `16_visualize_results.py`, `17_report_figures.py` (baseline, bootstrap CIs, per-class F1, monthly category figure), `18_compare_biobert_lr.py` (seed-level BioBERT vs. LR tests) |
 
 Key outputs: `data/processed/model_comparison.csv` (5-fold grouped CV), `data/processed/model_test_results.csv` (held-out test), `data/processed/biobert_seed_results.csv`, `data/processed/biobert_seeds/`, `data/processed/biobert_training_log.txt`, `data/processed/*_classification_report.txt`, `data/processed/*_mistakes.csv`, `results/report_summary_metrics.csv`, `results/biobert_vs_lr.csv`, `results/*.png`.
+
+---
+
+## 9. AI Use Acknowledgment
+
+**How we used it:** We used Claude (Anthropic) for two things (1) debugging Python code and (2) reviewing our conclusions. For debugging, we shared error messages and code and asked for likely causes, for example a BioBERT tokenizer/label-mapping error and a plot legend that overlapped the data. For the review, we asked whether Sections 5–6 were supported by our results, especially the BioBERT vs. Logistic Regression claim. The AI suggested clearer wording and checked the numbers inserted in the report against the outputs for any transcription errors on our part. We designed the study, collected and labeled the data, chose the models, ran every analysis, and wrote the report. The AI did not generate any data, labels, or results.
+
+**What we learned:** Seed-to-seed variation can make a single BioBERT run look better than it is. That is why we report BioBERT over five seeds instead of one.
+
+**How we verified it:** We tested each code fix by rerunning the affected scripts with seed 143 and comparing row counts, label distributions, and metrics against earlier runs and the source data. We kept a fix only if the results were correct and reproducible. For the conclusions, we checked every number and claim against our own outputs and rejected any suggestion the evidence did not support.
